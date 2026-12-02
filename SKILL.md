@@ -3,7 +3,7 @@ name: develop-skill
 description: Turn a requirement or reviewed OpenSpec change in the AI coding workspace into a reviewer technical design, test-first implementation in child worktrees, and verified dev or test delivery.
 ---
 
-Use the control repository to coordinate the change and the affected child worktrees to implement it. Read the control workspace's `AGENTS.md`, `repositories/index.md`, and `knowledge/technology/multi-repo-change-workflow.md`. Resolve inventory checkouts from the primary control checkout and OpenSpec artifacts and knowledge from the control worktree. Read `knowledge/develop/index.md` when present for workspace development materials.
+Use the control repository to coordinate the change and the affected child worktrees to implement it. Read the control workspace's `AGENTS.md`, `repositories/index.md`, and `knowledge/technology/multi-repo-change-workflow.md`. Resolve inventory checkouts from the primary control checkout and OpenSpec artifacts and knowledge from the control worktree. Read `knowledge/technology/develop/index.md` when present for workspace development materials.
 
 
 ## Check the environment
@@ -15,8 +15,8 @@ Resolve a failed check before creating artifacts or editing code. If the recorde
 ## Plan and review
 
 1. For a new requirement, create the control worktree and use the OpenSpec schema verified by the environment check. For an existing change, inspect its status and preserve its artifacts.
-2. Inspect affected child primary checkouts read-only. Read applicable project Markdown under the control worktree's `knowledge/develop/coding-rules/` recursively, skipping its root README. If the folder has no project rule files, use `knowledge/technology/coding-rules/`. Also read each affected repository's instructions. Use the rule files' declared scopes. Files without a scope apply across repositories. Resolve material conflicts before the affected edit.
-3. For `tech-design`, read `openspec instructions tech-design --change <id> --json` and its completed dependencies. Use the first available Markdown outline in the control worktree at `knowledge/develop/tech-design.md` or `knowledge/technology/templates/tech-design.md`. Use the CLI template if both overrides are absent. Report an unreadable or empty override. Write at the resolved OpenSpec path. Explain the proposed flow, decisions, repository and contract impact, acceptance tests, and rollout and rollback. Link the standard artifacts for supporting detail.
+2. Inspect affected child primary checkouts read-only. Read applicable project Markdown under the control worktree's `knowledge/technology/develop/coding-rules/` recursively, skipping its root README. If the folder has no project rule files, use `knowledge/technology/coding-rules/`. Also read each affected repository's instructions. Use the rule files' declared scopes. Files without a scope apply across repositories. Resolve material conflicts before the affected edit.
+3. For `tech-design`, read `openspec instructions tech-design --change <id> --json` and its completed dependencies. Use the first available Markdown outline in the control worktree at `knowledge/technology/develop/tech-design.md` or `knowledge/technology/templates/tech-design.md`. Use the CLI template if both overrides are absent. Report an unreadable or empty override. Write at the resolved OpenSpec path. Explain the proposed flow, decisions, repository and contract impact, acceptance tests, and rollout and rollback. Link the standard artifacts for supporting detail.
 4. Confirm the design and affected repository set through the workspace review. Explicit authorization already given for the reviewed scope carries forward. If the scope changes materially, return to that review before adding another child.
 
 ## Implement with TDD

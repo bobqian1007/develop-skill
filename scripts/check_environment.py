@@ -103,7 +103,7 @@ def check(change):
     require_text(default_template)
     print(f"OpenSpec: {schema} ({config})")
 
-    development = root / "knowledge/develop"
+    development = root / "knowledge/technology/develop"
     technology = root / "knowledge/technology"
     rules = development / "coding-rules"
     legacy_rules = technology / "coding-rules"

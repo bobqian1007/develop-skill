@@ -103,13 +103,19 @@ def check(change):
     require_text(default_template)
     print(f"OpenSpec: {schema} ({config})")
 
+    development = root / "knowledge/technology/develop"
     technology = root / "knowledge/technology"
-    rules = technology / "coding-rules"
+    rules = development / "coding-rules"
+    legacy_rules = technology / "coding-rules"
+    rule_files = sorted(path for path in rules.rglob("*.md") if path != rules / "README.md")
+    if not rule_files and legacy_rules.is_dir():
+        rule_files = sorted(
+            path for path in legacy_rules.rglob("*.md") if path != legacy_rules / "README.md"
+        )
+        if rule_files or not rules.is_dir():
+            rules = legacy_rules
     if not rules.is_dir():
         raise ValueError(f"Create the coding rules directory at {rules}.")
-    rule_files = sorted(
-        path for path in rules.rglob("*.md") if path != rules / "README.md"
-    )
     if rule_files:
         for path in rule_files:
             require_text(path)
@@ -117,7 +123,9 @@ def check(change):
     else:
         print(f"Coding rules: no project rule files under {rules.relative_to(root)}.")
 
-    custom_template = technology / "templates/tech-design.md"
+    custom_template = development / "tech-design.md"
+    if not custom_template.exists() and not custom_template.is_symlink():
+        custom_template = technology / "templates/tech-design.md"
     if custom_template.exists() or custom_template.is_symlink():
         require_text(custom_template)
         print(f"Technical design template: custom ({custom_template.relative_to(root)})")

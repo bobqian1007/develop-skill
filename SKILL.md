@@ -19,6 +19,10 @@ Resolve a failed check before creating artifacts or editing code. If the recorde
 3. For `tech-design`, read `openspec instructions tech-design --change <id> --json` and its completed dependencies. Follow the Markdown outline at `knowledge/technology/templates/tech-design.md` in the control worktree if present. Use the CLI template if the override is absent. Report an unreadable or empty override. Write at the resolved OpenSpec path. Explain the proposed flow, decisions, repository and contract impact, acceptance tests, and rollout and rollback. Link the standard artifacts for supporting detail.
 4. Confirm the design and affected repository set through the workspace review. Explicit authorization already given for the reviewed scope carries forward. If the scope changes materially, return to that review before adding another child.
 
+## Program slices
+
+When delivery.md identifies a program, read its linked program.md, slices.md and decisions.md before design and again before implementation. Match the approved scope, prerequisite evidence, slice ID and shared contract versions to the design. A missing plan decision, blocked slice or mismatch pauses affected work. Return a proposed contract change with owner, consumers and dependent IDs to program planning before editing. Resume only after applicable program and slice reviews. Keep ordinary changes on the existing path.
+
 ## Implement with TDD
 
 1. Create or reuse a child worktree for each reviewed repository. Check the recorded branch, exact base commit, and requested worktree path against Git before creating or reusing it. Record the repository, base revision, change branch, worktree path, responsibilities, and OpenSpec tasks in the control change. Read the child worktree's own instructions before editing.
